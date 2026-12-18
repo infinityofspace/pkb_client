@@ -21,6 +21,18 @@ class DNSRecordType(str, Enum):
     def __str__(self):
         return self.value
 
+    @classmethod
+    def from_string(cls, a: str) -> "DNSRecordType":
+        """
+        Convert a string to a DNSRecordType enum member.
+
+        :param a: String representation of the restore mode.
+        :return: Corresponding DNSRecordType enum member.
+        :raises KeyError: If the string does not match any enum member.
+        """
+
+        return cls[a]
+
 
 DNS_RECORDS_WITH_PRIORITY = {DNSRecordType.MX, DNSRecordType.SRV}
 

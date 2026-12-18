@@ -59,6 +59,7 @@ def main():
     parser_dns_create.add_argument(
         "record_type",
         help="The type of the new DNS record.",
+        type=DNSRecordType.from_string,
         choices=list(DNSRecordType),
     )
     parser_dns_create.add_argument("content", help="The content of the new DNS record.")
@@ -89,6 +90,7 @@ def main():
     parser_dns_edit.add_argument(
         "record_type",
         help="The new type of the DNS record.",
+        type=DNSRecordType.from_string,
         choices=list(DNSRecordType),
     )
     parser_dns_edit.add_argument("content", help="The new content of the DNS record.")
